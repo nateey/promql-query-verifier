@@ -1,0 +1,42 @@
+{
+  "uid": "sample-board",
+  "title": "Sample Board",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Hosts up",
+      "targets": [{"refId": "A", "expr": "sum(up{job=\"node\", instance=~\"$instance\"})", "instant": true}]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Hosts down",
+      "targets": [{"refId": "A", "expr": "count(up{job=\"node\"} == 0)", "instant": true}]
+    },
+    {
+      "id": 3,
+      "type": "row",
+      "title": "Traffic",
+      "collapsed": true,
+      "panels": [
+        {
+          "id": 4,
+          "type": "timeseries",
+          "title": "Receive",
+          "targets": [
+            {"refId": "A", "expr": "sum by (instance) (rate(node_network_receive_bytes_total[$__rate_interval]))"},
+            {"refId": "B", "expr": "node_network_transmit_bytes_total", "hide": false},
+            {"refId": "C", "expr": "ignored", "hide": true}
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "table",
+      "title": "Disks per host",
+      "targets": [{"refId": "A", "expr": "count by (nodename) (node_disk_info * on(instance) group_left(nodename) node_uname_info)"}]
+    }
+  ]
+}
